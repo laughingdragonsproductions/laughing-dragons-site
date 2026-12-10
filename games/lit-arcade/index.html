@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Play The Lit-Arcade on Roblox — Laughing Dragons ticket arcade with coins, cabinets, and a prize hub." />
+    <title>The Lit-Arcade on Roblox</title>
+    <link rel="icon" href="/assets/brand/ldp-logo.png" type="image/png" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://laughing-dragons.com/games/lit-arcade/" />
+    <script src="/assets/js/config.js"></script>
+  </head>
+  <body>
+    <main style="font-family: system-ui, sans-serif; max-width: 32rem; margin: 3rem auto; padding: 0 1rem; line-height: 1.5">
+      <p id="status">Opening The Lit-Arcade on Roblox…</p>
+      <p id="fallback-wrap" hidden>
+        <a id="roblox-link" href="#">Continue to Roblox</a>
+      </p>
+      <p><a href="/games/">← Back to Games</a></p>
+    </main>
+    <script>
+      (function () {
+        const status = document.getElementById("status");
+        const fallbackWrap = document.getElementById("fallback-wrap");
+        const link = document.getElementById("roblox-link");
+        const url = typeof getRobloxLitArcadeUrl === "function" ? getRobloxLitArcadeUrl() : "";
+        if (!url) {
+          status.textContent =
+            "The Lit-Arcade on Roblox goes live soon. Check back later today, or browse free browser games on our Games hub.";
+          return;
+        }
+        link.href = url;
+        fallbackWrap.hidden = false;
+        window.location.replace(url);
+      })();
+    </script>
+  </body>
+</html>
