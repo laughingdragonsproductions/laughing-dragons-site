@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Jarvis Studio Desk - Android companion for studio PC TAG approval and remote desk over Tailscale." />
+    <title>Jarvis Studio Desk</title>
+    <link rel="icon" href="/assets/brand/ldp-logo.png" type="image/png" />
+    <link rel="stylesheet" href="/assets/css/site.css" />
+    <link rel="canonical" href="https://laughing-dragons.com/apps/jarvis/" />
+</head>
+  <body>
+    <div id="app"></div>
+    <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/site.js"></script>
+    <script>
+      initPage({
+        title: "Jarvis Studio Desk",
+        description: "Jarvis Studio Desk - Android companion for studio PC TAG approval and remote desk over Tailscale.",
+        activePath: "/apps/",
+        content: `
+          <header class="page-header reveal">
+            <p class="pillar-eyebrow">Android app</p>
+            <h1>Jarvis Studio Desk</h1>
+            <p>Companion app for your Laughing Dragons studio PC. Approve TAG workflows on the go and reach your desk safely over Tailscale.</p>
+          </header>
+          <div class="prose reveal">
+            <p>Jarvis Studio Desk connects your phone to the studio machine you control. It is built for quick TAG approvals and opening your desk session without exposing services on the public internet.</p>
+            <p>Your desk URL and access token stay on your device. Configure Tailscale on both ends so traffic stays on your private network.</p>
+            <p>See our <a href="/privacy/">Privacy Policy</a> for how laughing-dragons.com handles site data. Return to the <a href="/apps/">Apps hub</a> for other Laughing Dragons software.</p>
+          </div>
+        `,
+      });
+    </script>
+  </body>
+</html>
