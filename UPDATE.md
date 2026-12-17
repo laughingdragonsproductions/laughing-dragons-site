@@ -63,8 +63,11 @@ Options: `-HubOnly`, `-LitPrintzOnly`, `-ReptoolsOnly`, `-Them1947Only`, `-Assoc
 | **New sellable product on Lit Printz** | Add on Shopify at litprintz.com; re-run pull in `lit-printz-site` if mirroring catalog |
 | **Site size check before push** | `.\scripts\check-site-size.ps1` (warns at 80% of 1 GB) |
 | **New brand images** | `assets/brand/` |
+| **Roblox — The Lit-Arcade** | Set `roblox.litArcade.placeId` in `assets/js/config.js` after publish; production page at `/games/lit-arcade/`; Games hub card |
+| **Lit-Arcade gallery / clips** | Stills under `assets/games/lit-arcade/screenshots/`; gameplay `.mp4`/`.webm` under `assets/games/lit-arcade/clips/`. List them in `assets/js/lit-arcade-media.js` (`gallery` + `clips`). Set `heroStill` for default card art; weekly log can override per entry with `image`. Clip row example: `{ type: "video", src: "/assets/games/lit-arcade/clips/arcade-walk.mp4", poster: "/assets/games/lit-arcade/screenshots/…jpg", caption: "…" }`. |
+| **Weekly FEATURED (home + Lit-Arcade)** | Add a new object at the **top** of `assets/js/weekly-log.js` → `entries` (newest first). Optional `image` (or rely on `lit-arcade-media.js` `heroStill`). Home hero and Lit-Arcade lead read entry `[0]` automatically. |
 | **AdSense slot IDs** | `assets/js/config.js` → `adsense.slots` (script loads sitewide except `/kids/`; units only on `/games/`) |
-| **Home hero / pillar copy** | `index.html` |
+| **Home FEATURED hero / pillar copy** | `index.html` + `assets/js/weekly-log.js`; hero via `renderFeaturedHero()` in `site.js` |
 | **Home pillar photos (Tools)** | `assets/tools/tools-pillar.png`; pass `image` in `index.html` `renderPillar()` |
 | **Tool coming soon stub** | Add to `TOOLS_COMING_SOON` in `assets/js/tools.js` → links to `tools/coming-soon.html` |
 

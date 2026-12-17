@@ -77,7 +77,7 @@ function renderPrintsHub() {
       </a>
     </section>
     <div class="prose reveal">
-      <p>Looking for the Laughing Dragons shop hub? Visit <a href="/shop/">Shop</a> for partner links, laser engraving, and checkout paths.</p>
+      <p>Looking for the Laughing Dragons shop hub? Visit <a href="/shop/">Shop</a> for partner links and checkout paths.</p>
     </div>`;
 }
 

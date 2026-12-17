@@ -32,6 +32,13 @@ window.SITE_CONFIG = {
     privacyLegacy: "https://sparkster1010.github.io/LDPPP/privacy.html",
     tools: "https://laughing-dragons.com/tools/",
   },
+  roblox: {
+    litArcade: {
+      /** Set when the experience is published on Roblox (Creator Dashboard → place ID). */
+      placeId: "",
+      urlSlug: "Laughing-Dragons-The-Lit-Arcade",
+    },
+  },
   adsense: {
     publisherId: "ca-pub-7048606415692002",
     slots: {
@@ -41,3 +48,12 @@ window.SITE_CONFIG = {
     },
   },
 };
+
+/** Public Roblox URL for The Lit-Arcade — empty until placeId is set. */
+function getRobloxLitArcadeUrl() {
+  const lit = window.SITE_CONFIG?.roblox?.litArcade || {};
+  const placeId = String(lit.placeId || "").trim();
+  if (!placeId) return "";
+  const slug = String(lit.urlSlug || "Laughing-Dragons-The-Lit-Arcade").trim();
+  return `https://www.roblox.com/games/${placeId}/${slug}`;
+}

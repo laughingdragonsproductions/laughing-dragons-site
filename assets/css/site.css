@@ -352,6 +352,24 @@ a:hover {
   font-size: 0.95rem;
 }
 
+.video-embed {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  margin: 1.5rem 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+.video-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
 .laser-body {
   padding: 3.5rem 0 4.5rem;
 }
@@ -1373,4 +1391,103 @@ body.print-lightbox-open {
 
 .game-page #game-play {
   scroll-margin-top: 5rem;
+}
+
+.weekly-log-card {
+  margin: 0 0 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.weekly-log-card-featured {
+  border-color: rgba(57, 255, 20, 0.35);
+  box-shadow: 0 0 0 1px rgba(57, 255, 20, 0.08);
+}
+
+.weekly-log-card-head h2 {
+  margin: 0.35rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.weekly-log-shot {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin: 0 0 1rem;
+  border: 1px solid var(--border);
+}
+
+.weekly-log-bullets {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--silver);
+}
+
+.weekly-log-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.lit-arcade-gallery {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 720px) {
+  .lit-arcade-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.lit-arcade-figure {
+  margin: 0;
+}
+
+.lit-arcade-figure img,
+.lit-arcade-figure video {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.lit-arcade-figure-planning img {
+  opacity: 0.92;
+}
+
+.lit-arcade-figure figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.lit-arcade-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 2rem 0 1rem;
+}
+
+.lit-arcade-cta-note {
+  color: var(--muted);
+  font-size: 0.95rem;
+  max-width: 36rem;
+}
+
+.lit-arcade-back {
+  margin: 2rem 0 0;
+}
+
+.btn-disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  pointer-events: none;
 }

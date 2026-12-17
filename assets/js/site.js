@@ -3,7 +3,6 @@ const NAV = [
   { href: "/tools/", label: "Tools" },
   { href: "/shop/", label: "Shop" },
   { href: "/prints/", label: "Prints" },
-  { href: "/laser/", label: "Laser" },
   { href: "/news/", label: "News" },
   { href: "/media/", label: "Media" },
   { href: "/about/", label: "About" },
@@ -24,7 +23,6 @@ function renderHeader(activePath) {
               activePath === item.href ||
               (item.href === "/tools/" && (activePath === "/tools/" || (activePath && activePath.startsWith("/tools/")))) ||
               (item.href === "/prints/" && (activePath === "/prints/" || (activePath && activePath.startsWith("/prints/")))) ||
-              (item.href === "/laser/" && (activePath === "/laser/" || (activePath && activePath.startsWith("/laser/")))) ||
               (item.href === "/games/" &&
                 (activePath === "/games/" || (activePath && activePath.startsWith("/games/")))) ||
               (item.href === "/news/" &&
@@ -202,6 +200,44 @@ function renderHero() {
       { href: "/news/", label: "News", primary: true },
       { href: "#explore", label: "Explore everything", ghost: true },
     ],
+  });
+}
+
+/** Homepage FEATURED slot — reads assets/js/weekly-log.js (newest entry first). */
+function renderFeaturedHero() {
+  const entry = typeof getLatestWeeklyLogEntry === "function" ? getLatestWeeklyLogEntry() : null;
+  const featured = entry || {
+    weekLabel: "Studio",
+    project: "The Lit-Arcade",
+    headline: "The Lit-Arcade — next studio drop",
+    summary:
+      "Laughing Dragons ticket arcade on Roblox, with cabinets, tickets, and a growing island beyond the doors.",
+    href: "/games/lit-arcade/",
+  };
+  const poster = entry?.image || "/assets/brand/ldp-workroom-banner.png";
+  const isLitArcade =
+    String(featured.project || "")
+      .toLowerCase()
+      .includes("lit-arcade") ||
+    String(featured.href || "").includes("/games/lit-arcade");
+  const ctas = isLitArcade
+    ? [
+        { href: featured.href || "/games/lit-arcade/", label: "See this week's build", primary: true },
+        { href: "#explore", label: "Explore everything", ghost: true },
+      ]
+    : [
+        { href: featured.href || "/games/lit-arcade/", label: "See this week's build", primary: true },
+        { href: "/games/", label: "Browser games", primary: true },
+        { href: "#explore", label: "Explore everything", ghost: true },
+      ];
+  return renderMediaHero({
+    ariaLabel: "Featured project",
+    videoSrc: "/assets/brand/ldp-hero.mp4",
+    posterSrc: poster,
+    eyebrow: `Featured · ${featured.weekLabel}`,
+    title: featured.headline,
+    subline: featured.summary,
+    ctas,
   });
 }
 

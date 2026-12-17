@@ -4,6 +4,7 @@ window.GAMES_DATA = {
   intro:
     "Laughing Dragons builds small browser games you can play instantly - no download, no account, no install. " +
     "Each game teaches something useful while feeling like a classic flash-era arcade experience: retro terminals, tile matching, hidden-object search, letter tracing, counting, sorting, and more. " +
+    "We also ship on Roblox — start with The Lit-Arcade, our ticket-and-prize arcade. " +
     "Beat a game to earn an unlock code, then hack the next title open in Terminal Trainer with LOGIN. Progress saves in your browser - no account needed. " +
     "Live games include full how-to-play guides. Later titles stay Locked until you earn them; once unlocked, a game that is still being finished shows as In production until it ships. " +
     "These are original Laughing Dragons studio products. Games here ship with real written guides, tips, and walkthroughs alongside the play area. " +
@@ -244,6 +245,19 @@ window.GAMES_DATA = {
       unlockButtonLabel: "Open Terminal Trainer",
     },
   ],
+
+  /** Roblox experiences — href is an on-site redirect page that sends players to roblox.com */
+  roblox: [
+    {
+      id: "lit-arcade",
+      title: "The Lit-Arcade",
+      description:
+        "Next studio drop — two-story ticket arcade on Roblox with cabinets, paper tickets, Prize Hub, and a growing island outside the doors.",
+      href: "/games/lit-arcade/",
+      image: "/assets/games/lit-arcade/screenshots/arcade-floor.jpg",
+      status: "next-drop",
+    },
+  ],
 };
 
 /** Live playable entries (landing pages + hub Play now). */
@@ -263,6 +277,22 @@ function liveStatusTag(game) {
     return `<span class="status-tag status-new">New</span>`;
   }
   return `<span class="status-tag status-published">Play now</span>`;
+}
+
+function robloxStatusTag(game) {
+  if (game?.status === "next-drop") {
+    return `<span class="status-tag status-new">Next drop</span>`;
+  }
+  return `<span class="status-tag status-published">Play on Roblox</span>`;
+}
+
+function renderRobloxGameCard(game) {
+  return `<a class="episode-card reveal" href="${game.href}" id="game-${game.id}">
+    ${game.image ? `<img src="${game.image}" alt="" class="game-card-thumb" loading="lazy" width="320" height="180" />` : ""}
+    <h2>${game.title}</h2>
+    <p>${game.description}</p>
+    ${robloxStatusTag(game)}
+  </a>`;
 }
 
 function renderRewardCodeBlock(game) {
@@ -337,6 +367,20 @@ function renderGamesHub() {
   const newCards = newGames.map(renderGameCard).join("");
   const liveCards = live.map(renderGameCard).join("");
   const moreCards = more.map(renderGameCard).join("");
+  const robloxGames = (data.roblox || []).filter(
+    (g) => g.status === "live" || g.status === "next-drop"
+  );
+  const robloxCards = robloxGames.map(renderRobloxGameCard).join("");
+
+  const robloxSection = robloxGames.length
+    ? `<section class="kids-section reveal" id="roblox-games">
+      <div class="kids-section-head">
+        <h2>On Roblox</h2>
+        <p>Roblox experiences from the studio. Production pages link here until a place is live on roblox.com.</p>
+      </div>
+      <div class="episode-grid">${robloxCards}</div>
+    </section>`
+    : "";
 
   const newSection = newGames.length
     ? `<section class="kids-section reveal" id="new-games">
@@ -357,6 +401,7 @@ function renderGamesHub() {
     <div class="prose reveal">
       <p>${data.intro || ""}</p>
     </div>
+    ${robloxSection}
     ${newSection}
     <section class="kids-section reveal" id="live-games">
       <div class="kids-section-head">

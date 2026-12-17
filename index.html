@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Laughing Dragons Productions - free browser games, studio news, learning tools, shop, 3D prints, and maker gear from the workroom." />
+    <meta name="description" content="Laughing Dragons Productions — The Lit-Arcade on Roblox, studio news, tools, shop, and prints from the workroom." />
     <title>Laughing Dragons Productions</title>
     <link rel="icon" href="/assets/brand/ldp-logo.png" type="image/png" />
     <link rel="stylesheet" href="/assets/css/site.css" />
@@ -14,30 +14,31 @@
   <body>
     <div id="app"></div>
     <script src="/assets/js/config.js"></script>
+    <script src="/assets/js/weekly-log.js"></script>
     <script src="/assets/js/site.js"></script>
     <script>
       initPage({
         title: "Laughing Dragons Productions",
-        description: "Free browser games, studio news, learning tools, shop, and maker gear from Laughing Dragons Productions.",
+        description: "The Lit-Arcade on Roblox, studio news, tools, shop, and prints from Laughing Dragons Productions.",
         activePath: "/",
-        hero: true,
+        mediaHero: renderFeaturedHero(),
         adSlots: false,
         content: `
           <div class="pillars" id="explore">
             ${renderPillar({
               id: "games",
-              eyebrow: "Free games",
-              title: "Play in your browser",
-              body: "New: Count the Dragons, Typing Race, and Hangman Lite - always open in your browser. Plus Terminal Trainer, Memory Matching, and more on the Games hub. No download, no account.",
-              href: "/games/",
-              cta: "Play games",
-              image: "/assets/kids/games/terminal/desk-monitor-frame.png",
+              eyebrow: "Roblox · Next drop",
+              title: "The Lit-Arcade",
+              body: "Our ticket-and-prize arcade on Roblox — tokens, cabinets, paper tickets, and an island growing outside the doors. The FEATURED hero above tracks weekly build notes.",
+              href: "/games/lit-arcade/",
+              cta: "See The Lit-Arcade",
+              image: "/assets/games/lit-arcade/screenshots/arcade-floor.jpg",
             })}
             ${renderPillar({
               id: "news",
               eyebrow: "News studio",
               title: "The Associated Guess",
-              body: "TAG is the official news arm of Laughing Dragons Productions - written stories, newsroom coverage, and interview lives that land on YouTube.",
+              body: "TAG is the official news arm of Laughing Dragons Productions - written stories, newsroom coverage, and interviews.",
               href: "/news/",
               cta: "Open News",
               reverse: true,
@@ -66,15 +67,6 @@
               body: "Coozies, candle holders, rolling trays, and digital 3MF files from the workroom - browse collections on Lit Printz and check out at litprintz.com.",
               href: "/prints/",
               cta: "Browse collections",
-            })}
-            ${renderPillar({
-              id: "laser",
-              eyebrow: "Laser Engraving",
-              title: "Glowforge cut & engraved gifts",
-              body: "Our Glowforge Pro HD is live on the floor - custom signs, coasters, nursery decor, keychains, and personalized maker pieces. Shop listings go live as we post them.",
-              href: "/laser/",
-              cta: "See laser engraving",
-              reverse: true,
             })}
           </div>
         `,
